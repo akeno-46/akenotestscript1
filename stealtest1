@@ -1,15 +1,145 @@
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
 local stealEvent = ReplicatedStorage:WaitForChild("InstaStealEvent")
 
-stealEvent.OnServerEvent:Connect(function(player, targetPet)
-	-- Petin varlığını ve bir Tool (ele alınabilir eşya) olup olmadığını kontrol et
-	if targetPet and targetPet:IsA("Tool") then
-		local character = player.Character
-		if character then
-			-- Cooldown iptali: Hiçbir zaman damgası (tick/os.clock) kontrolü yapmadan doğrudan işlemi gerçekleştirir
-			
-			-- Eğer pet başka bir oyuncunun elindeyse veya yerdeyse, doğrudan bu oyuncunun eline (Character'a) taşır
-			targetPet.Parent = character
+-- GUI Oluşturma
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "InstaStealHub"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Ana Panel (Frame)
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 220, 0, 130)
+mainFrame.Position = UDim2.new(0.5, -110, 0.3, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 8)
+uiCorner.Parent = mainFrame
+
+-- Başlık Çubuğu
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 32)
+titleLabel.BackgroundColor3 = Color3.fromRGB(35, 35, 42)
+titleLabel.Text = "  INSTA STEAL HUB"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 14
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = mainFrame
+
+local titleCorner = Instance.new("UICorner")
+titleCorner.CornerRadius = UDim.new(0, 8)
+titleCorner.Parent = titleLabel
+
+-- Steal Butonu
+local stealButton = Instance.new("TextButton")
+stealButton.Name = "StealButton"
+stealButton.Size = UDim2.new(0.85, 0, 0, 38)
+stealButton.Position = UDim2.new(0.075, 0, 0.35, 0)
+stealButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+stealButton.Text = "INSTA STEAL (E)"
+stealButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+stealButton.Font = Enum.Font.GothamBold
+stealButton.TextSize = 14
+stealButton.Parent = mainFrame
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 6)
+btnCorner.Parent = stealButton
+
+-- Durum / Bilgi Yazısı
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, 0, 0, 24)
+statusLabel.Position = UDim2.new(0, 0, 0.75, 0)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Durum: Hazır | Gizle: RightShift"
+statusLabel.TextColor3 = Color3.fromRGB(170, 170, 180)
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 11
+statusLabel.Parent = mainFrame
+
+-- Paneli Sürükleme (Drag) Özelliği
+local dragging, dragInput, dragStart, startPos
+titleLabel.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = mainFrame.Position
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - dragStart
+		mainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
+	end
+end)
+
+-- En Yakındaki Peti Bulma ve Çalma Fonksiyonu
+local function getNearestPet()
+	local character = player.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if not rootPart then return nil end
+
+	local nearestPet = nil
+	local shortestDistance = math.huge
+
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		-- Kendi oyunundaki petlerin ortak adına veya etiketine göre burayı özelleştirebilirsin
+		if obj:IsA("Tool") or (obj:IsA("Model") and obj:FindFirstChild("PetTag")) then
+			local petPart = obj:FindFirstChild("Handle") or obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+			if petPart then
+				local distance = (rootPart.Position - petPart.Position).Magnitude
+				if distance < shortestDistance then
+					shortestDistance = distance
+					nearestPet = obj
+				end
+			end
 		end
+	end
+	return nearestPet
+end
+
+local function triggerInstaSteal()
+	local targetPet = getNearestPet()
+	if targetPet then
+		-- Cooldown kontrolü olmadan doğrudan sunucuya gönder
+		stealEvent:FireServer(targetPet)
+		statusLabel.Text = "Çalındı: " .. targetPet.Name
+		stealButton.BackgroundColor3 = Color3.fromRGB(45, 180, 90)
+		task.delay(0.4, function()
+			stealButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+		end)
+	else
+		statusLabel.Text = "Yakında pet bulunamadı!"
+	end
+end
+
+-- Buton Tıklaması
+stealButton.MouseButton1Click:Connect(triggerInstaSteal)
+
+-- Klavye Kısayolları (E: Çal, RightShift: Menüyü Gizle/Aç)
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	
+	if input.KeyCode == Enum.KeyCode.E then
+		triggerInstaSteal()
+	elseif input.KeyCode == Enum.KeyCode.RightShift then
+		mainFrame.Visible = not mainFrame.Visible
 	end
 end)
