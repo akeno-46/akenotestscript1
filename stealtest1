@@ -1,0 +1,15 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local stealEvent = ReplicatedStorage:WaitForChild("InstaStealEvent")
+
+stealEvent.OnServerEvent:Connect(function(player, targetPet)
+	-- Petin varlığını ve bir Tool (ele alınabilir eşya) olup olmadığını kontrol et
+	if targetPet and targetPet:IsA("Tool") then
+		local character = player.Character
+		if character then
+			-- Cooldown iptali: Hiçbir zaman damgası (tick/os.clock) kontrolü yapmadan doğrudan işlemi gerçekleştirir
+			
+			-- Eğer pet başka bir oyuncunun elindeyse veya yerdeyse, doğrudan bu oyuncunun eline (Character'a) taşır
+			targetPet.Parent = character
+		end
+	end
+end)
