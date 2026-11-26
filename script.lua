@@ -65,7 +65,7 @@ do
 end
 
 --[[
-  HEADLESS TP  |  .gg/xHT7Sf5y64
+  AKENO TP  |  .gg/xHT7Sf5y64
   Orange + black edition  -  PC + Mobile
   RightShift (PC) or the floating "H" button toggles the UI.
 ]]
@@ -823,7 +823,7 @@ local function K(q)
     end
     return q.Character:FindFirstChild("KaWaifu_NeonHighlight") ~= nil
 end
--- ===================== AUTO KICK (HEADLESS TP) =====================
+-- ===================== AUTO KICK (AKENO TP) =====================
 do
     local LocalPlayer = game:GetService("Players").LocalPlayer
     local fired = false
@@ -3354,7 +3354,7 @@ task.spawn(function()
                             applied[f] = want
                             local ok, err = pcall(want and f.On or f.Off)
                             RS.Heartbeat:Wait()   -- one facet per frame: no freeze when switching
-                            if not ok then warn("[HEADLESS TP] optimizer step failed: " .. tostring(err)) end
+                            if not ok then warn("[AKENO TP] optimizer step failed: " .. tostring(err)) end
                         end
                     end
                 until not rerun
@@ -5776,7 +5776,7 @@ local topBrandText = Instance.new("TextLabel", topBrand)
 topBrandText.Size = UDim2.new(1, -38, 0, 17)
 topBrandText.Position = UDim2.fromOffset(37, 3)
 topBrandText.BackgroundTransparency = 1
-topBrandText.Text = "HEADLESS TP"
+topBrandText.Text = "AKENO TP"
 topBrandText.Font = Enum.Font.GothamBlack
 topBrandText.TextSize = 12
 topBrandText.TextColor3 = Color3.fromRGB(255, 246, 236)
@@ -6238,8 +6238,8 @@ end
 end
 
 -- =====================================================================
--- >>> ÐÐÐÐ¡Ð¬ ÐÐÐ§ÐÐÐÐÐ¢Ð¡Ð¯ HEADLESS TP ADD-ON (Ð¾ÐºÐ½Ð¾ Ð²Ð¸ÑÐ¸Ñ Ð²ÑÐµÐ³Ð´Ð°) <<<
--- Insta Reset + Anti Die Â«SENTINELÂ» -- 1:1 Ð¸Ð· Â«HEADLESS TPÂ» (AKENO meeok.txt),
+-- >>> ÐÐÐÐ¡Ð¬ ÐÐÐ§ÐÐÐÐÐ¢Ð¡Ð¯ AKENO TP ADD-ON (Ð¾ÐºÐ½Ð¾ Ð²Ð¸ÑÐ¸Ñ Ð²ÑÐµÐ³Ð´Ð°) <<<
+-- Insta Reset + Anti Die Â«SENTINELÂ» -- 1:1 Ð¸Ð· Â«AKENO TPÂ» (AKENO meeok.txt),
 
 -- Ð¡ÐºÑÐ¸Ð¿Ñ Ð²ÑÑÐµ Ð½Ðµ Ð¼ÐµÐ½ÑÐµÑÑÑ.
 -- =====================================================================
@@ -6247,7 +6247,7 @@ end
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- Insta Reset Ð¸ Anti Die Â«SENTINELÂ» -- 1:1 Ð¸Ð· Â«HEADLESS TPÂ» (AKENO meeok.txt);
+-- Insta Reset Ð¸ Anti Die Â«SENTINELÂ» -- 1:1 Ð¸Ð· Â«AKENO TPÂ» (AKENO meeok.txt);
 -- Anti Ragdoll (ÑÐ±ÑÐ¾Ñ ÑÑÐ³Ð°) -- Ð¸Ð· Â«Ð¾ÑÐ½Ð¾Ð²Ð° Ð¿Ð¾Ð¿Ð¸ÑÐºÐ¸.txtÂ»,
 -- Ð¾ÑÑÐ°Ð»ÑÐ½ÑÐµ ÑÑÐ¸ -- Ð¸Ð· burmalda-ÑÐ°Ð±Ð° 1:1. ÐÐ¾ÐºÑÑÐ³ Ð½Ð¸Ñ -- ÑÐ²Ð¾Ñ Ð¿Ð°Ð½ÐµÐ»Ñ,
 -- ÑÐ²Ð¾Ð¹ ÐºÐ¾Ð½ÑÐ¸Ð³ (AKENOTPAddon.json) Ð¸ ÑÑÐºÐ¸, Ð¿Ð¾ÑÑÐ¾Ð¼Ñ Ð±Ð»Ð¾Ðº Ð¶Ð¸Ð²ÑÑ Ð¾ÑÐ´ÐµÐ»ÑÐ½Ð¾ Ð¸
@@ -6270,8 +6270,8 @@ end
 --   _G.AKENOTPSetResetKey("K")    -- ÑÐ¼ÐµÐ½Ð¸ÑÑ ÐºÐ»Ð°Ð²Ð¸ÑÑ ÑÐµÑÐµÑÐ°
 
 --
--- Anti Die Ð¸ Insta Reset Ð¿ÑÐ¸ÐµÑÐ°Ð»Ð¸ Ð¸Ð· Â«HEADLESS TPÂ» ÑÐ¾ ÑÐ²Ð¾ÐµÐ¹ Ð»Ð¾Ð³Ð¸ÐºÐ¾Ð¹:
--- Ñ Ð°Ð½ÑÐ¸-Ð´Ð¸Ðµ Ð¿Ð¾ÑÐ¾Ð³ Ð¿Ð¾ÑÑÐ¸-ÑÐ¼ÐµÑÑÐ¸ (_G.AKENOTPAntiDieFloor 0.05) Ð¸ void-rescue,
+-- Anti Die Ð¸ Insta Reset Ð¿ÑÐ¸ÐµÑÐ°Ð»Ð¸ Ð¸Ð· Â«AKENO TPÂ» ÑÐ¾ ÑÐ²Ð¾ÐµÐ¹ Ð»Ð¾Ð³Ð¸ÐºÐ¾Ð¹:
+-- Ñ Ð°Ð½ÑÐ¸-Ð´Ð¸Ðµ Ð¿Ð¾ÑÐ¾Ð³ Ð¿Ð¾ÑÑÐ¸-ÑÐ¼ÐµÑÑÐ (_G.AKENOTPAntiDieFloor 0.05) Ð¸ void-rescue,
 -- Ñ ÑÐµÑÐµÑÐ° -- Ð»Ð°Ð´Ð´ÐµÑ ÑÐ»Ð¸Ð½Ð³ -> Ð²Ð¾Ð¹Ð´ -> Ð´Ð¾Ð±Ð¸Ð²Ð°Ð½Ð¸Ðµ, Ð°Ð½ÑÐ¸-Ð´Ð¸Ðµ ÑÑÐ°Ð²Ð¸ÑÑÑ Ð½Ð° Ð¿Ð°ÑÐ·Ñ.
 -- ÐÐ¾ ÑÐ¼Ð¾Ð»ÑÐ°Ð½Ð¸Ñ: Anti Ragdoll (ÑÐ±ÑÐ¾Ñ) Ð²ÐºÐ»ÑÑÑÐ½, Anti Die Ð²ÐºÐ»ÑÑÑÐ½, Unwalk Ð²ÐºÐ»ÑÑÑÐ½,
 
@@ -7397,7 +7397,7 @@ end -- ANTI RAGDOLL (ÑÐ±ÑÐ¾Ñ)
 --@BLOCK RESET  (Ð¸Ð· Â«AKENO meeok.txtÂ»: INSTANT RESET, ÑÑÑÐ¾ÐºÐ¸ 401-682)
 -- INSTA RESET (ÐºÐ»Ð°Ð²Ð¸ÑÐ° X) -- Ð»ÐµÐ¶Ð¸Ñ ÑÐ²Ð¾Ð¸Ð¼ do-Ð±Ð»Ð¾ÐºÐ¾Ð¼ Ð½Ð¸Ð¶Ðµ
 -- ================================================================
--- INSTA RESET  --  Ð¼Ð¾Ð´ÑÐ»Ñ 1:1 Ð¸Ð· Â«HEADLESS TPÂ» (AKENO meeok.txt)
+-- INSTA RESET  --  Ð¼Ð¾Ð´ÑÐ»Ñ 1:1 Ð¸Ð· Â«AKENO TPÂ» (AKENO meeok.txt)
 --   Ð£Ð±Ð¸ÑÑ Ð¸ ÑÐµÑÐ¿Ð°Ð²Ð½Ð¸ÑÑ, Ð½Ðµ Ð´Ð¾Ð¶Ð¸Ð´Ð°ÑÑÑ Ð¾Ð±ÑÑÐ½Ð¾Ð¹ ÑÐ¼ÐµÑÑÐ¸:
 --     * HipHeight 1e30 Ð²ÑÐ±ÑÐ°ÑÑÐ²Ð°ÐµÑ ÑÑÐ¼Ð°Ð½Ð¾Ð¸Ð´Ð° Ð¸Ð· Ð¼Ð¸ÑÐ° -- ÑÐµÑÐ²ÐµÑ ÑÑÐ¸ÑÐ°ÐµÑ ÑÑÐ¾
 --       void-ÑÐ¼ÐµÑÑÑÑ Ð¸ ÑÐµÑÐ¿Ð°Ð²Ð½Ð¸Ñ ÑÑÐ°Ð·Ñ, Ð° Ð½Ðµ ÑÐµÑÐµÐ· RespawnTime;
@@ -7631,7 +7631,7 @@ do
         task.spawn(function()
             local ok, err = pcall(run, char, hum, hrp)
             if not ok then
-                warn("[HEADLESS TP][RESET] " .. tostring(err))
+                warn("[AKENO TP][RESET] " .. tostring(err))
                 pcall(restore)
             end
             resetting = false
@@ -7758,7 +7758,7 @@ task.defer(function()
 
     _ADDON.save()
 end)
--- =================== ÐÐÐÐÐ¦ HEADLESS TP ADD-ON ==============================
+-- =================== ÐÐÐÐÐ¦ AKENO TP ADD-ON ==============================
 end -- Ð¾Ð±ÑÑÑÐºÐ°
 
 
@@ -7833,7 +7833,7 @@ do
 end
 
 -- =====================================================================
--- HEADLESS TP  |  AKENO
+-- AKENO TP  |  AKENO
 -- Orange + black animated theme engine (PC + mobile)
 -- Rounded corners, animated gradients, smooth hover/press/pop animations,
 -- auto-fit scaling for phones, floating toggle button, branding.
@@ -8118,7 +8118,7 @@ end
 
         if obj:IsA("TextLabel") then
             local t = obj.Text or ""
-            if t:find("HEADLESS", 1, true) then
+            if t:find("AKENO", 1, true) then
                 brandTxt[obj] = true
                 obj.TextColor3 = Color3.new(1, 1, 1)
                 local g = obj:FindFirstChild("HTP_TextGrad") or Instance.new("UIGradient")
@@ -8451,7 +8451,7 @@ end
         tag.Size = UDim2.new(1, 0, 0, 14)
         tag.Font = Enum.Font.GothamBlack
         tag.TextSize = 11
-        tag.Text = "HEADLESS TP  â¢  NOTICE"
+        tag.Text = "AKENO TP  â¢  NOTICE"
         tag.TextColor3 = Color3.new(1, 1, 1)
         tag.Parent = card
         Instance.new("UIGradient", tag).Name = "HTP_TextGrad"
@@ -9256,7 +9256,7 @@ local ok_ux, err_ux = pcall(function()
         _G.__HTP_UXCleanup = nil
     end
 end)
-if not ok_ux then warn("[HEADLESS TP] UX module: " .. tostring(err_ux)) end
+if not ok_ux then warn("[AKENO TP] UX module: " .. tostring(err_ux)) end
 end
 
 -- =====================================================================
@@ -9694,7 +9694,7 @@ local ok_st, err_st = pcall(function()
     corner(dot, 4)
     local title = mk("TextLabel", {
         BackgroundTransparency = 1, Position = UDim2.fromOffset(30, 7), Size = UDim2.new(1, -72, 0, 18),
-        TextSize = 14, TextColor3 = P.text, TextXAlignment = Enum.TextXAlignment.Left, Text = "HEADLESS TP", ZIndex = 7,
+        TextSize = 14, TextColor3 = P.text, TextXAlignment = Enum.TextXAlignment.Left, Text = "AKENO TP", ZIndex = 7,
     }, header)
     font(title, "semi")
     local subL = mk("TextLabel", {
@@ -9870,7 +9870,7 @@ local ok_st, err_st = pcall(function()
         _G.__HTP_SettingsCleanup = nil
     end
 end)
-if not ok_st then warn("[HEADLESS TP] Settings module: " .. tostring(err_st)) end
+if not ok_st then warn("[AKENO TP] Settings module: " .. tostring(err_st)) end
 end
 
 -- =====================================================================
@@ -10272,7 +10272,7 @@ local ok_ag, err_ag = pcall(function()
                 if not warned then
                     warned = true
                     if type(getconnections) ~= "function" then
-                        warn("[HEADLESS TP] V3: executor has no getconnections - falling back to fireproximityprompt only")
+                        warn("[AKENO TP] V3: executor has no getconnections - falling back to fireproximityprompt only")
                     end
                 end
             else
@@ -10559,7 +10559,7 @@ local ok_ag, err_ag = pcall(function()
     end
 
     -- =================================================================
-    -- original HEADLESS TP target HUD (above the status bar) drives all
+    -- original AKENO TP target HUD (above the status bar) drives all
     -- three versions: OFF / V1 / V2 / V3 selector + name + progress fill
     -- =================================================================
     local UIS = game:GetService("UserInputService")
@@ -10774,7 +10774,7 @@ local ok_ag, err_ag = pcall(function()
         _G.__HTP_AutoGrabCleanup = nil
     end
 end)
-if not ok_ag then warn("[HEADLESS TP] AutoGrab module: " .. tostring(err_ag)) end
+if not ok_ag then warn("[AKENO TP] AutoGrab module: " .. tostring(err_ag)) end
 end
 
 -- bottom of your other script
