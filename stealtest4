@@ -10,14 +10,12 @@ if playerGui:FindFirstChild("AppleStealGui") then
 	playerGui.AppleStealGui:Destroy()
 end
 
--- ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "AppleStealGui"
 screenGui.ResetOnSpawn = false
 screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 screenGui.Parent = playerGui
 
--- Ana Kart (Apple tarzı koyu yüzey + ince border)
 local card = Instance.new("Frame")
 card.Name = "Card"
 card.Size = UDim2.new(0, 260, 0, 118)
@@ -38,7 +36,6 @@ cardStroke.Transparency = 0.88
 cardStroke.Thickness = 1
 cardStroke.Parent = card
 
--- Üst Başlık Alanı (Sürükleme tutamacı)
 local header = Instance.new("Frame")
 header.Size = UDim2.new(1, 0, 0, 38)
 header.BackgroundTransparency = 1
@@ -64,13 +61,12 @@ badgeLabel.Text = "AUTO"
 badgeLabel.TextColor3 = Color3.fromRGB(161, 161, 170)
 badgeLabel.Font = Enum.Font.GothamBold
 badgeLabel.TextSize = 10
-badgeLabel.Parent = header
+badgeLabel.Parent = badgeLabel
 
 local badgeCorner = Instance.new("UICorner")
 badgeCorner.CornerRadius = UDim.new(1, 0)
 badgeCorner.Parent = badgeLabel
 
--- İnce Ayırıcı Çizgi
 local divider = Instance.new("Frame")
 divider.Size = UDim2.new(1, -32, 0, 1)
 divider.Position = UDim2.new(0, 16, 0, 38)
@@ -79,7 +75,6 @@ divider.BackgroundTransparency = 0.92
 divider.BorderSizePixel = 0
 divider.Parent = card
 
--- Satır İçeriği (Aç/Kapa Switch)
 local row = Instance.new("Frame")
 row.Size = UDim2.new(1, -32, 0, 44)
 row.Position = UDim2.new(0, 16, 0, 46)
@@ -108,7 +103,6 @@ statusLabel.TextSize = 11
 statusLabel.TextXAlignment = Enum.TextXAlignment.Left
 statusLabel.Parent = row
 
--- iOS Tarzı Switch Arka Planı
 local switchTrack = Instance.new("TextButton")
 switchTrack.Name = "SwitchTrack"
 switchTrack.Size = UDim2.new(0, 50, 0, 28)
@@ -123,7 +117,6 @@ local trackCorner = Instance.new("UICorner")
 trackCorner.CornerRadius = UDim.new(1, 0)
 trackCorner.Parent = switchTrack
 
--- Switch Yuvarlak Düğmesi
 local switchKnob = Instance.new("Frame")
 switchKnob.Size = UDim2.new(0, 22, 0, 22)
 switchKnob.Position = UDim2.new(0, 3, 0.5, -11)
@@ -135,7 +128,6 @@ local knobCorner = Instance.new("UICorner")
 knobCorner.CornerRadius = UDim.new(1, 0)
 knobCorner.Parent = switchKnob
 
--- Alt Kısayol Bilgisi
 local hintLabel = Instance.new("TextLabel")
 hintLabel.Size = UDim2.new(1, -32, 0, 16)
 hintLabel.Position = UDim2.new(0, 16, 1, -22)
@@ -147,7 +139,6 @@ hintLabel.TextSize = 10
 hintLabel.TextXAlignment = Enum.TextXAlignment.Left
 hintLabel.Parent = card
 
--- Sürükleme Mantığı
 local dragging, dragStart, startPos
 header.InputBegan:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -175,7 +166,6 @@ UserInputService.InputEnded:Connect(function(input)
 	end
 end)
 
--- Aç/Kapa Animasyonu ve Durumu
 local enabled = false
 local maxDistance = 25
 local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
@@ -203,7 +193,6 @@ switchTrack.MouseButton1Click:Connect(function()
 	setToggleState(not enabled)
 end)
 
--- Menü Gizleme Kısayolu (RightShift)
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
 	if input.KeyCode == Enum.KeyCode.RightShift then
@@ -211,7 +200,6 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	end
 end)
 
--- En Yakındaki ProximityPrompt'u Bul ve Tetikle
 local function getNearestPrompt()
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -221,7 +209,7 @@ local function getNearestPrompt()
 	local closestDist = maxDistance
 
 	for _, obj in ipairs(workspace:GetDescendants()) do
-		if obj:IsA("ProximityPrompt") and obj.Enabled then
+		if obj:IsA("ProximityPrompt") then
 			local part = obj.Parent and (obj.Parent:IsA("BasePart") and obj.Parent or obj.Parent:FindFirstChildWhichIsA("BasePart", true))
 			if part then
 				local dist = (root.Position - part.Position).Magnitude
@@ -237,7 +225,7 @@ local function getNearestPrompt()
 end
 
 local lastTrigger = 0
-local triggerInterval = 0.08 -- Saniyede ~12 kez kontrol (performans dengesi)
+local triggerInterval = 0.08
 
 RunService.Heartbeat:Connect(function()
 	if not enabled then return end
@@ -248,6 +236,7 @@ RunService.Heartbeat:Connect(function()
 
 	local prompt = getNearestPrompt()
 	if prompt then
+		prompt.Enabled = true
 		prompt.HoldDuration = 0
 		if fireproximityprompt then
 			fireproximityprompt(prompt)
